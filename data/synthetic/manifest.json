@@ -1,0 +1,13 @@
+{
+  "generated_with_seed": 2026,
+  "as_of_week_start": "2026-12-07",
+  "synthetic": true,
+  "rows": {
+    "lgus": 71,
+    "facilities": 2408,
+    "tb_screening": 780,
+    "tb_notifications": 213,
+    "dengue_weekly": 29394,
+    "members": 1550
+  }
+}

@@ -1,0 +1,16 @@
+# Pinned to the versions the demo was built and tested with (Python 3.12-3.13).
+dash==4.5.2
+plotly==7.2.0
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+rapidfuzz==3.14.7
+gunicorn==27.0.1
+
+# Optional: only needed for DATA_BACKEND=azure_blob or DATA_BACKEND=sql
+# azure-storage-blob
+# azure-identity
+# sqlalchemy
+# pyodbc

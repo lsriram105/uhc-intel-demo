@@ -1,0 +1,38 @@
+# Deploys to Azure App Service (Linux, Python) on every push to main.
+# Setup once:
+#   1. Create the web app (see README, Option A).
+#   2. Portal -> your web app -> Overview -> "Download publish profile".
+#   3. GitHub repo -> Settings -> Secrets and variables -> Actions -> New secret
+#      AZURE_WEBAPP_PUBLISH_PROFILE = <contents of the file>
+#   4. Set AZURE_WEBAPP_NAME below.
+name: Deploy to Azure App Service
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  AZURE_WEBAPP_NAME: uhc-intel-demo   # <- change to your app name
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install
+        run: pip install -r requirements.txt pytest
+      - name: Train models and run smoke tests
+        run: |
+          python scripts/train_models.py
+          pytest -q
+      - name: Deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: .
